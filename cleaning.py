@@ -33,8 +33,14 @@ print(funding_df.describe(), end="\n\n")
 print(funding_df.isnull().sum(), end="\n\n")
 print(funding_df.info(), end="\n\n")
 
-#Data cleaning
+#researchers data cleaning
 temp_df = researhers_df[(researhers_df['is_active']) & (researhers_df['h_index'] > 15)]
 temp_df = temp_df.sort_values('joined_year', ascending=True)
 temp_df = temp_df['last_name'].str.get(0)
 print(''.join(list(temp_df.values)))
+
+#papers data cleaning
+temp_df = publications_df.groupby('citations').sum()
+temp_df = temp_df.sort_values('citations', ascending=False).head(1)
+title = temp_df['title'].values[0]
+print(title)
