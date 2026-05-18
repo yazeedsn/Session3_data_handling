@@ -44,3 +44,9 @@ temp_df = publications_df.groupby('citations').sum()
 temp_df = temp_df.sort_values('citations', ascending=False).head(1)
 title = temp_df['title'].values[0]
 print(title)
+
+#funding data cleaning
+temp_df = funding_df.dropna()
+temp_df = temp_df[temp_df['amount_cad'] >= 0]
+total_funds = temp_df['amount_cad'].sum()
+print(total_funds)
